@@ -1,0 +1,54 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+=== Slime Relay tests (Godot 4.7.2-stable (official)) ===
+PASS  test_compile.gd::test_every_script_compiles  (54 checks, 547 ms)
+PASS  test_flow.gd::test_full_screen_flow_and_state_machine  (57 checks, 4154 ms)
+PASS  test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute  (10 checks, 0 ms)
+PASS  test_kit.gd::test_reduce_motion_switch_disables_slow_motion  (4 checks, 1 ms)
+PASS  test_kit.gd::test_vibration_switch  (2 checks, 0 ms)
+PASS  test_kit.gd::test_larger_text_scales_fonts  (2 checks, 0 ms)
+PASS  test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings  (13 checks, 1 ms)
+PASS  test_kit.gd::test_flush_saves_every_change_even_without_commit  (7 checks, 3 ms)
+PASS  test_kit.gd::test_game_needs_no_network  (425 checks, 11 ms)
+PASS  test_relay.gd::test_t01_ghost_is_recorded_inputs_replayed_in_fixed_steps  (48 checks, 283 ms)
+PASS  test_relay.gd::test_t02_no_timing_drift_in_replays_whatever_the_frame_pacing  (12 checks, 71 ms)
+PASS  test_relay.gd::test_t03_a_finish_is_counted_once  (12 checks, 25 ms)
+PASS  test_relay.gd::test_t04_charge_resets_on_retry_and_after_each_hop  (10 checks, 1 ms)
+PASS  test_relay.gd::test_t05_controls_respond_the_same_at_30_and_60_fps  (9 checks, 5 ms)
+PASS  test_relay.gd::test_t06_every_course_is_human_solvable  (48 checks, 16683 ms)
+PASS  test_relay.gd::test_physics_walls_floors_trampolines_slides_and_hazards  (17 checks, 33 ms)
+PASS  test_relay.gd::test_checkpoints_respawn_and_the_clock_runs_on  (6 checks, 2 ms)
+PASS  test_relay.gd::test_medals_unlocks_looks_and_ghosts  (17 checks, 41 ms)
+PASS  test_relay.gd::test_save_repair_drops_bad_ghosts_and_fixes_fields  (11 checks, 33 ms)
+PASS  test_relay.gd::test_random_stress  (3 checks, 1420 ms)
+PASS  test_save_store.gd::test_first_launch_uses_defaults_without_a_file  (4 checks, 0 ms)
+PASS  test_save_store.gd::test_round_trip_preserves_types_and_values  (11 checks, 0 ms)
+PASS  test_save_store.gd::test_write_is_atomic_and_keeps_a_backup  (7 checks, 1 ms)
+PASS  test_save_store.gd::test_corrupt_main_file_recovers_from_backup  (2 checks, 2 ms)
+PASS  test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing  (18 checks, 3 ms)
+PASS  test_save_store.gd::test_invalid_fields_are_repaired_field_by_field  (10 checks, 0 ms)
+PASS  test_save_store.gd::test_partially_valid_save_keeps_the_good_fields  (4 checks, 0 ms)
+WARNING: Exponent too high
+     at: built_in_strtod (core/string/ustring.cpp:2553)
+     GDScript backtrace (most recent call first):
+         [0] _read_dict (res://kit/save_store.gd:129)
+         [1] load_data (res://kit/save_store.gd:40)
+         [2] test_non_finite_numbers_are_rejected (res://tests/test_save_store.gd:130)
+         [3] run (res://kit/testing/runner.gd:52)
+WARNING: Exponent too high
+     at: built_in_strtod (core/string/ustring.cpp:2553)
+     GDScript backtrace (most recent call first):
+         [0] _read_dict (res://kit/save_store.gd:129)
+         [1] load_data (res://kit/save_store.gd:40)
+         [2] test_non_finite_numbers_are_rejected (res://tests/test_save_store.gd:130)
+         [3] run (res://kit/testing/runner.gd:52)
+PASS  test_save_store.gd::test_non_finite_numbers_are_rejected  (2 checks, 0 ms)
+PASS  test_save_store.gd::test_migration_hook_runs_for_older_versions  (5 checks, 1 ms)
+PASS  test_save_store.gd::test_sanitize_hook_applies_domain_rules  (2 checks, 1 ms)
+PASS  test_save_store.gd::test_reset_can_keep_selected_keys  (2 checks, 0 ms)
+PASS  test_save_store.gd::test_repeated_saves_and_loads_are_stable  (13 checks, 61 ms)
+
+RESULT: 32 passed, 0 failed, 847 checks, 23.39 s
+STATUS: PASS
+
