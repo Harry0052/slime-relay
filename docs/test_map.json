@@ -1,0 +1,57 @@
+{
+	"title": "Slime Relay",
+	"sweeps": [
+		{"label": "Every course finished by 20 sloppy human-paced runs inside 15 s; reference runs replay exactly (content report)", "file": "docs/track_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "every course is finished by every sloppy human-paced run"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Ghost replay is input-recorded with fixed-step simulation.",
+			"how": "A run's recording is only its inputs - press, release (with the lean) and cancel, each stamped with the 1/60 s tick it was applied on. The slime moves in whole ticks, so replaying those inputs rebuilds the run exactly: on every course the ghost finishes on the very tick the live run did, in the same place, and two replays agree on every tick. With no inputs the slime doesn't finish, so the inputs are what drive it. Stored ghosts are replayed on load and dropped if they don't reach their stored time.",
+			"tests": ["test_relay.gd::test_t01_ghost_is_recorded_inputs_replayed_in_fixed_steps", "test_relay.gd::test_save_repair_drops_bad_ghosts_and_fixes_fields"],
+			"bot": ["the ghost keeps exact time with the run (T01)", "the best run races along as a ghost"]},
+		{"id": "T02", "text": "No cross-device timing drift in local replay.",
+			"how": "Frame time only decides how many whole ticks to run (SimClock); the simulation itself never sees it. A replay stepped at 30, 60 and 120 fps and at a jittery 24-144 fps, after a save round trip, gives the identical state on every one of its ticks and the same finish time.",
+			"tests": ["test_relay.gd::test_t02_no_timing_drift_in_replays_whatever_the_frame_pacing"]},
+		{"id": "T03", "text": "Finish is counted once.",
+			"how": "Crossing the line ends the run on that tick and fires its end once; nothing moves afterwards. Recording is by run number: the same (or an older) run number again is a repeat, so no medal, unlock or look is given twice.",
+			"tests": ["test_relay.gd::test_t03_a_finish_is_counted_once", "test_relay.gd::test_medals_unlocks_looks_and_ghosts"],
+			"bot": ["a medal for finishing"]},
+		{"id": "T04", "text": "Charge resets on retry.",
+			"how": "A retry is a brand-new run with an empty charge; every hop and a cancelled hold also empty it, and so does a fall with checkpoints on. A finger still held through a retry must lift before it can charge again.",
+			"tests": ["test_relay.gd::test_t04_charge_resets_on_retry_and_after_each_hop", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["racing again starts a fresh run with no charge (T04)"]},
+		{"id": "T05", "text": "Controls responsive at 30/60fps.",
+			"how": "A press counts on the next tick and a release hops on the next tick (at most 1/60 s), at either frame rate; the same real-time hold at 30 and at 60 fps gives a hop within two ticks and with the same charge.",
+			"tests": ["test_relay.gd::test_t05_controls_respond_the_same_at_30_and_60_fps"]},
+		{"id": "T06", "text": "All tracks human-solvable.",
+			"how": "Each course stores a reference run made at human pace (at least 0.2 s after landing before each press) in which every hop still lands safely if held anything up to 3 ticks (1/20 s) shorter or longer, and leaves the slime somewhere it can go on from; it finishes inside 15 s and sets the gold time. A sloppy autopilot - late reactions, every hold up to 1/20 s off, picking each hop from where it really landed - finishes every course in the tests, and 20 times per course in the content report.",
+			"tests": ["test_relay.gd::test_t06_every_course_is_human_solvable"],
+			"bot": ["over the wall, the gap and the spikes to the finish"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["home: every text has enough contrast"]},
+		{"case": "First tutorial", "how": "PLAY goes straight into First Hops (a wall, a gap and spikes); hints say hold, keep holding, let go, and the clock waits for the first press.", "bot": ["the first course is guided", "the clock waits for the first press"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'focus out' notification mid-hold lets go without hopping. Best runs are saved as they're made. A real call needs a device.", "bot": ["sent to the background mid-hold: the charge is dropped, no hop", "the best run is on disk"]},
+		{"case": "App background then resume", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine", "test_kit.gd::test_flush_saves_every_change_even_without_commit"], "bot": ["the best run is on disk"]},
+		{"case": "Rapid double tapping", "how": "A second press while held is ignored; a run finishes once and is recorded once by its run number.", "tests": ["test_relay.gd::test_t03_a_finish_is_counted_once"], "soak": true},
+		{"case": "Swipe off-screen", "how": "The lean is clamped to a full lean however far the finger slides; letting go anywhere hops.", "tests": ["test_relay.gd::test_random_stress"], "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings. Layouts are checked from a 360 x 640 phone to a 768 x 1024 tablet; the course scales to fit.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "how": "The race runs in fixed 1/60 s ticks however fast frames come.", "tests": ["test_relay.gd::test_t05_controls_respond_the_same_at_30_and_60_fps", "test_relay.gd::test_t02_no_timing_drift_in_replays_whatever_the_frame_pacing"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_relay.gd::test_save_repair_drops_bad_ghosts_and_fixes_fields"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "The finish fires once; recording the same run twice is refused.", "tests": ["test_relay.gd::test_t03_a_finish_is_counted_once"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Random stress", "how": "Extra to the blueprint's list: 180 random-input runs across every course (with and without checkpoints) all end within the time limit, at finite positions, never inside a block.", "tests": ["test_relay.gd::test_random_stress"]},
+		{"case": "Physics, checkpoints, medals and looks", "how": "Holds and leans change hops as described; walls, floors, trampolines, slides, spikes, zappers and gaps behave; checkpoints respawn with the clock running; medals only go up; looks open with medals.", "tests": ["test_relay.gd::test_physics_walls_floors_trampolines_slides_and_hazards", "test_relay.gd::test_checkpoints_respawn_and_the_clock_runs_on", "test_relay.gd::test_medals_unlocks_looks_and_ghosts"], "bot": ["the second course is open", "the looks"]}
+	],
+	"not_tested": [
+		"Play by real people on a physical phone.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Whether real thumbs are as precise as the sloppy autopilot model (reactions 0.2-0.4 s, holds within 1/20 s).",
+		"Incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

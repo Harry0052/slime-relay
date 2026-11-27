@@ -1,0 +1,10 @@
+Slime Relay content report: 6 courses, 20 sloppy runs each.
+
+  First Hops      reference  9.48 s (ghost replay exact)  sloppy runs finished 20/20  times 10.07-10.97 s (median 10.62)  gold  9.5  silver 12.0  OK
+  Bounce Hill     reference 10.83 s (ghost replay exact)  sloppy runs finished 20/20  times  9.78-13.60 s (median 11.60)  gold 11.0  silver 13.0  OK
+  Jelly Slide     reference  8.87 s (ghost replay exact)  sloppy runs finished 20/20  times  9.17-10.47 s (median  9.50)  gold  9.0  silver 10.5  OK
+  Zap Tunnel      reference 11.20 s (ghost replay exact)  sloppy runs finished 20/20  times 11.48-13.38 s (median 12.83)  gold 11.5  silver 14.0  OK
+  Sprinkle Steps  reference 10.60 s (ghost replay exact)  sloppy runs finished 20/20  times 11.15-12.07 s (median 11.45)  gold 11.0  silver 12.5  OK
+  Relay Finale    reference 10.87 s (ghost replay exact)  sloppy runs finished 20/20  times 11.28-13.87 s (median 12.52)  gold 11.0  silver 14.5  OK
+
+RESULT: every course is finished by every sloppy human-paced run inside 15 s, and every reference run replays exactly from its inputs
